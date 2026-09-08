@@ -99,9 +99,9 @@ helplist = [
     "liveram - show live ram until a key press" ,
     "ls microapp - list some microapps" ,
     "run microapp - run a microapp",
-    "diskinf - show some disk info"
-    "osinf - show some basic info about your computer's operating system"
-    "usrchange - change your username"
+    "diskinf - show some disk info",
+    "osinf - show some basic info about your computer's operating system",
+    "usrchange - change your username",
     ""
 ]
 
@@ -114,7 +114,7 @@ while True:
         usr = usa.read()
     cmd =  input(f"{usr}@pyggy:~$ ")
     if cmd == "ver":
-        print("alpha_0.21")
+        print("alpha_0.21_01")
 
     elif cmd == "raminf":
         mem = psutil.virtual_memory()
@@ -124,7 +124,7 @@ while True:
             answ = input("Do you wish to write out to a file?\n           (y/n)\n             ")
             if answ == "y":
                 nem = f"~/Documents/pyggylogs/raminf.log{datetime.now().strftime("%H:%M:%S")}.log"
-                tmp = f"RAM log for {datetime.now().strftime("%D.%m.%Y")} at {datetime.now().strftime("%H:%M:%S")}\n\n\n\n" + str(mem.percent)+"%" " in use of " + str(round(mem.total/1000000)) + "MB" + "\n" + str(round(mem.available/1000000)) + "MB were available" 
+                tmp = f"RAM log for {datetime.now().strftime("%D.%m.%Y")}  at {datetime.now().strftime("%H:%M:%S")}\n\n\n\n" + str(mem.percent)+"%" " in use of " + str(round(mem.total/1000000)) + "MB" + "\n" + str(round(mem.available/1000000)) + "MB were available" 
                 writeout(nem, tmp)
                 print(f"\nWrite successful to {nem}")
                 break
