@@ -78,19 +78,19 @@ print("Password decrypted and saved")
 
 #list of commands for cleaner code
 helplist = [
-    "ver - output version",
-    "raminf - show some ram info",
+    "ver - prints version",
+    "raminf - prints some ram information",
     "esc - exit the system",
-    "cpuinf - show some cpu inf",
-    "help - show some useful commands" ,
-    "whoami - show what user you are" ,
-    "liveram - show live ram until a key press" ,
+    "cpuinf - prints some cpu information",
+    "help - prints some useful commands" ,
+    "whoami - prints what user you are" ,
+    "liveram - shows live ram until a key is pressed" ,
     "ls microapp - list some microapps" ,
     "run microapp - run a microapp",
-    "diskinf - show some disk info",
-    "osinf - show some basic info about your computer's operating system",
+    "diskinf - prints some disk info",
+    "osinf - prints some basic info about your computer's operating system",
     "usrchange - change your username",
-    "pyggyinf - show some basic info about your pyggy version",
+    "pyggyinf - prints some basic info about your pyggy version",
     "ls - list all files",
     "crate - create a file",
     "write - write text to a file",
@@ -120,31 +120,8 @@ while True:
              break
         else:  
             print("Incorrect password")
-<<<<<<< HEAD
 print(f"Welcome {usr}!")
 print("Type help for a list of commands")
-=======
-
-#list of commands for cleaner code
-helplist = [
-    "ver - output version",
-    "raminf - show some ram info",
-    "esc - exit the system",
-    "cpuinf - show some cpu inf",
-    "help - show some useful commands" ,
-    "whoami - show what user you are" ,
-    "liveram - show live ram until a key press" ,
-    "ls microapp - list some microapps" ,
-    "run microapp - run a microapp",
-    "diskinf - show some disk info",
-    "osinf - show some basic info about your computer's operating system",
-    "usrchange - change your username"
-    ""
-]
-
-print("booted")
-print("type help for commands")
->>>>>>> 2237a92c5c1c6791332b0d296077964d524b28e8
 #main loop
 while True:
     print('')
