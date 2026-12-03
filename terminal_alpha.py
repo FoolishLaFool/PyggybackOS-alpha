@@ -90,12 +90,12 @@ helplist = [
     "diskinf - show some disk info",
     "osinf - show some basic info about your computer's operating system",
     "usrchange - change your username",
-    "pyggyinf - show some basic info about your pyggy version"
-    "ls - list all files"
-    "crate - create a file"
-    "write - write text to a file"
-    "read - read text from a file"
-    "delf - delete file"
+    "pyggyinf - show some basic info about your pyggy version",
+    "ls - list all files",
+    "crate - create a file",
+    "write - write text to a file",
+    "read - read text from a file",
+    "delf - delete file",
     ""
 
 ]
