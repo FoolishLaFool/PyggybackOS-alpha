@@ -120,8 +120,31 @@ while True:
              break
         else:  
             print("Incorrect password")
+<<<<<<< HEAD
 print(f"Welcome {usr}!")
 print("Type help for a list of commands")
+=======
+
+#list of commands for cleaner code
+helplist = [
+    "ver - output version",
+    "raminf - show some ram info",
+    "esc - exit the system",
+    "cpuinf - show some cpu inf",
+    "help - show some useful commands" ,
+    "whoami - show what user you are" ,
+    "liveram - show live ram until a key press" ,
+    "ls microapp - list some microapps" ,
+    "run microapp - run a microapp",
+    "diskinf - show some disk info",
+    "osinf - show some basic info about your computer's operating system",
+    "usrchange - change your username"
+    ""
+]
+
+print("booted")
+print("type help for commands")
+>>>>>>> 2237a92c5c1c6791332b0d296077964d524b28e8
 #main loop
 while True:
     print('')
