@@ -1,7 +1,6 @@
 #import the stuff
-#quote of the update: "i use UwUntu btw"
-#todo: file writing
-
+#quote of the update: "long time no C"
+#todo: save filesystem with JSON
 import select
 import psutil
 import sys
@@ -13,11 +12,16 @@ if os.name == "posix":
     import tty, termios
 else:
     import msvcrt
+print("Imported pre-boot modules")
 temp3 = ""
 text = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890!£$%^&*()-_+=[];:'@#~/?.>,<`¬"
 folder = os.path.expanduser("~/Documents/pyggylogs")
 os.makedirs(folder, exist_ok=True)
-
+vers = "alpha_0.3"
+print("Created pre-boot variables")
+#REPLACE SOON FOR A SAVING FILESYSTEM WITH JSON
+filesys = {}
+print("Created filesystem (empty by default until update)")
 
 #i will learn what this means later...
 if os.name == "posix":
@@ -32,6 +36,7 @@ except FileNotFoundError:
     with open(os.path.expanduser("~/Documents/usr.dat"),"w+") as usrn:
         usrn.write(input("Enter username: "))
         usr = usrn.read()
+print("Got username")
 
 #get password
 try:
@@ -49,7 +54,7 @@ except FileNotFoundError:
         passw = pasw.read()
 with open(os.path.expanduser("~/Documents/pas.dat"), "r") as pasw:
     passw = pasw.read()
-
+print("Password found")
 #create password function
 def createpassword(password):
     with open(os.path.expanduser("~/Documents/pas.dat"), "w") as pasw:
@@ -63,30 +68,13 @@ def createpassword(password):
 def writeout(location, write):
     with open(os.path.expanduser(location), "w") as file:
         file.write(write)
+print("Created pre-boot functions")
 
 #decrypting password
 print(f"Entering as {usr}")
 for i in passw[::2]:
             temp3 = temp3 + i
-
-#authentification
-while True:
-    #print(temp3)
-    temp = input(f"Enter password for {usr} or type 'change' to change it: ")
-    if temp.lower() == "change":
-        tr = input("Enter password first: ")
-        if tr == temp3:
-            change = str(input("What do you want to change your password to?: "))
-            createpassword(change)
-            break
-        else:
-            print("Incorrect password")
-            next
-    else:
-        if temp == temp3:
-             break
-        else:  
-            print("Incorrect password")
+print("Password decrypted and saved")
 
 #list of commands for cleaner code
 helplist = [
@@ -102,21 +90,49 @@ helplist = [
     "diskinf - show some disk info",
     "osinf - show some basic info about your computer's operating system",
     "usrchange - change your username",
+    "pyggyinf - show some basic info about your pyggy version"
+    "ls - list all files"
+    "crate - create a file"
+    "write - write text to a file"
+    "read - read text from a file"
+    "delf - delete file"
     ""
-]
 
-print("booted")
-print("type help for commands")
+]
+print("Created pre-boot help list")
+print("Booted sucesfully!")
+
+#authentification
+while True:
+    #print(temp3)
+    temp = input(f"\nEnter password for {usr} or type 'change' to change it: ")
+    if temp.lower() == "change":
+        tr = input("Enter password first: ")
+        if tr == temp3:
+            change = str(input("What do you want to change your password to?: "))
+            createpassword(change)
+            break
+        else:
+            print("Incorrect password")
+            next
+    else:
+        if temp == temp3:
+             break
+        else:  
+            print("Incorrect password")
+print(f"Welcome {usr}!")
+print("Type help for a list of commands")
 #main loop
 while True:
     print('')
     with open(os.path.expanduser("~/Documents/usr.dat"),"r") as usa:
         usr = usa.read()
-    cmd =  input(f"{usr}@pyggy:~$ ")
-    if cmd == "ver":
-        print("alpha_0.21_01")
-
-    elif cmd == "raminf":
+    cmtd =  input(f"{usr}@pyggy:~$ ")
+    cmd = cmtd.split()
+    if cmd[0] == "ver":
+        print(vers)
+    #RAM!!
+    elif cmd[0] == "raminf":
         mem = psutil.virtual_memory()
         print(str(mem.percent)+"%" " in use of", str(round(mem.total/1000000)) + "MB")
         print(str(round(mem.available/1000000)) + "MB available")
@@ -133,16 +149,26 @@ while True:
             else:
                 print(f"Invalid operation: {answ}")
       
-    elif cmd == "esc":
+    elif cmd[0] == "esc":
+        #sloppy method rn. will fix in a long time
         sys.exit()
 
-    elif cmd == "ls microapp":
-        print("Calculator")
-        print("Random Number Generator (name is rng)")
-        print("Astronomy Calculator")
-        print("Random Password Generator (name is rpg)")
+    elif cmd[0] == "ls":
+        try:
+            if cmd[1] == "microapps":
+              print("Calculator")
+              print("Random Number Generator (name is rng)")
+              print("Astronomy Calculator")
+              print("Random Password Generator (name is rpg)")
+            else:
+                break
+        except IndexError:
+            for filename in filesys:
+                print(filename)
+            if not filesys:
+                print("No files found")
 
-    elif cmd == "cpuinf":
+    elif cmd[0] == "cpuinf":
         print(psutil.cpu_count(), "cores")
         print(str(psutil.cpu_percent()) + "%" + " in use")
         while True:
@@ -159,20 +185,19 @@ while True:
             else:
                 print(f"Invalid operation: {answ}")
                 
-    elif cmd == "help":
+    elif cmd[0] == "help":
         for word in helplist:
             print(word)
-    elif cmd == "whoami":
+    elif cmd[0] == "whoami":
         print(usr)
-    elif cmd == "run microapp":
-        print("Which microapp do you want to run or type esc to exit")
-        while True:
-            MATR = input("<run microapp>:~$ ")
+    elif cmd[0] == "run":
+        try:
+            MATR = cmd[1]
             if MATR.lower() == "calculator":
                 calculator_microapp.calculation(usr)
                 break
             elif MATR.lower() == "esc":
-                break
+              break
             elif MATR.lower() == "rng":
                 randomnumber_microapp.getrandnum(usr)
                 break
@@ -184,11 +209,13 @@ while True:
                 break
             else:
                 print(f"Unkown microapp: {MATR}")
+        except IndexError:
+            print("Missing second argument")
 
-    elif cmd == "liveram":
+    elif cmd[0] == "liveram":
         while True:
             tty.setcbreak(fd)
-            #this really damn annoyed me: its finally fixed: probably
+            #this really damn annoyed me: its finally fixed: probably, definetely
             mem = psutil.virtual_memory()
             print(f"\rram: {mem.percent}%", end="")
             if os.name == "posix":
@@ -199,15 +226,47 @@ while True:
                 if msvcrt.kbhit():
                     key = msvcrt.getch()
                     break
-    elif cmd == "diskinf":
+    elif cmd[0] == "diskinf":
         print(psutil.disk_io_counters())
         print(psutil.disk_partitions())
         print(psutil.disk_usage("/"))
-    elif cmd == "osinf":
+    elif cmd[0] == "osinf":
         print(os.name)
-    elif cmd == "usrnchange":
+    elif cmd[0] == "usrnchange":
         with open(os.path.expanduser("~/Documents/usr.dat"),"w+") as usa:
             usa.write(input("Enter new username: "))
+    elif cmd[0] == "pyggyinfo":
+        #add some random poo here soon
+        print(f"Running version {vers}")
+        print("Running with default empty filesys")
+        print("Version nickname: Cinnamon")
+        #genuinely what else to put here idk
+    elif cmd[0] == "crate":
+        try:
+            filesys[cmd[1]] = ""
+            print(f"Succesfully created {cmd[1]}")
+        except IndexError:
+            print("Missing file name to create")
+    elif cmd[0] == "write":
+        try:
+            if cmd[1] in filesys:
+                filesys[cmd[1]] = " ".join(cmd[2:])
+                print(f"Sucessfully written to {cmd[1]}")
+            else: print("File to write to not found")
+        except IndexError:
+            print("Missing file location to write to or contents")
+    elif cmd[0] == "read":
+        try:
+            print(filesys[cmd[1]])
+        except IndexError:
+            print("Missing read location")
+    elif cmd[0] == "delf":
+        try:
+            if cmd[1] in filesys:
+                del filesys[cmd[1]]
+            else: print("File not found")
+        except IndexError:
+            print("Missing file to delete")
     else:
         print(f"Unkown command: {cmd}")
 # i have to add these cos everyone likes comments

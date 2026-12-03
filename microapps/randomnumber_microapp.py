@@ -19,4 +19,4 @@ def getrandnum(usr):
         randnum = random.randint(firstpar, secpar)
         print(f"Your random number between {firstpar} and {secpar} is {randnum}")
     except ValueError:
-        print("Dude how've you done this. Probably the first parameter is bigger than the second? idk")
+        print("Dude how've you done this? Probably the first parameter is bigger than the second? idk")
