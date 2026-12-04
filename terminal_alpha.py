@@ -8,6 +8,7 @@ from microapps import calculator_microapp, randomnumber_microapp, astronomy_calc
 import os
 import random
 import json
+import platform
 from datetime import datetime
 if os.name == "posix":
     import tty, termios
@@ -206,18 +207,14 @@ while True:
             MATR = cmd[1]
             if MATR.lower() == "calculator":
                 calculator_microapp.calculation(usr)
-                break
             elif MATR.lower() == "esc":
-              break
+                break
             elif MATR.lower() == "rng":
                 randomnumber_microapp.getrandnum(usr)
-                break
             elif MATR.lower() == "astronomy calculator":
                 astronomy_calculator.astro_calculator()
-                break
             elif MATR.lower() == "rpg":
                 password_generator.password_generator()
-                break
             else:
                 print(f"Unkown microapp: {MATR}")
         except IndexError:
@@ -242,7 +239,13 @@ while True:
         print(psutil.disk_partitions())
         print(psutil.disk_usage("/"))
     elif cmd[0] == "osinf":
-        print(os.name)
+        print("System Info:\n")
+        print("OS:",platform.system())
+        print("Distribution:", platform.version())
+        print("Kernel:", platform.release())
+        print("Architecture:", platform.machine())
+        print("Hostname:", platform.node())
+        print("Running Python version", platform.python_version())
     elif cmd[0] == "usrnchange":
         with open(os.path.expanduser("~/Documents/usr.dat"),"w+") as usa:
             usa.write(input("Enter new username: "))
