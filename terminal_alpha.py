@@ -1,12 +1,13 @@
 #import the stuff
-#quote of the update: "long time no C"
-#todo: save filesystem with JSON
+#quote of the update: "rust is kinda rusty not gonna lie"
+#todo: m
 import select
 import psutil
 import sys
 from microapps import calculator_microapp, randomnumber_microapp, astronomy_calculator, password_generator
 import os
 import random
+import json
 from datetime import datetime
 if os.name == "posix":
     import tty, termios
@@ -17,11 +18,17 @@ temp3 = ""
 text = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890!£$%^&*()-_+=[];:'@#~/?.>,<`¬"
 folder = os.path.expanduser("~/Documents/pyggylogs")
 os.makedirs(folder, exist_ok=True)
-vers = "alpha_0.3"
+vers = "alpha_0.31"
 print("Created pre-boot variables")
-#REPLACE SOON FOR A SAVING FILESYSTEM WITH JSON
-filesys = {}
-print("Created filesystem (empty by default until update)")
+try:
+    with open (os.path.expanduser("~/Documents/files.json"), "r") as filesyst:
+        filesys = json.load(filesyst)
+        print("Loaded filesystem")
+except FileNotFoundError:
+    with open (os.path.expanduser("~/Documents/files.json"), "w+") as filesyst:
+        filesyst.write("{}")
+        filesys = {}
+        print("Created filesystem")
 
 #i will learn what this means later...
 if os.name == "posix":
@@ -56,6 +63,9 @@ with open(os.path.expanduser("~/Documents/pas.dat"), "r") as pasw:
     passw = pasw.read()
 print("Password found")
 #create password function
+def savefilesystem():
+    with open(os.path.expanduser("~/Documents/files.json"), "w") as filesyst:
+        json.dump(filesys, filesyst, indent=4)
 def createpassword(password):
     with open(os.path.expanduser("~/Documents/pas.dat"), "w") as pasw:
         for cak in password:
@@ -120,31 +130,9 @@ while True:
              break
         else:  
             print("Incorrect password")
-<<<<<<< HEAD
+
 print(f"Welcome {usr}!")
 print("Type help for a list of commands")
-=======
-
-#list of commands for cleaner code
-helplist = [
-    "ver - output version",
-    "raminf - show some ram info",
-    "esc - exit the system",
-    "cpuinf - show some cpu inf",
-    "help - show some useful commands" ,
-    "whoami - show what user you are" ,
-    "liveram - show live ram until a key press" ,
-    "ls microapp - list some microapps" ,
-    "run microapp - run a microapp",
-    "diskinf - show some disk info",
-    "osinf - show some basic info about your computer's operating system",
-    "usrchange - change your username"
-    ""
-]
-
-print("booted")
-print("type help for commands")
->>>>>>> 2237a92c5c1c6791332b0d296077964d524b28e8
 #main loop
 while True:
     print('')
@@ -173,7 +161,7 @@ while True:
                 print(f"Invalid operation: {answ}")
       
     elif cmd[0] == "esc":
-        #sloppy method rn. will fix in a long time
+        savefilesystem()
         sys.exit()
 
     elif cmd[0] == "ls":
@@ -268,6 +256,7 @@ while True:
         try:
             filesys[cmd[1]] = ""
             print(f"Succesfully created {cmd[1]}")
+            savefilesystem()
         except IndexError:
             print("Missing file name to create")
     elif cmd[0] == "write":
@@ -275,6 +264,7 @@ while True:
             if cmd[1] in filesys:
                 filesys[cmd[1]] = " ".join(cmd[2:])
                 print(f"Sucessfully written to {cmd[1]}")
+                savefilesystem()
             else: print("File to write to not found")
         except IndexError:
             print("Missing file location to write to or contents")
@@ -287,9 +277,11 @@ while True:
         try:
             if cmd[1] in filesys:
                 del filesys[cmd[1]]
+                print("File succesfully deleted")
+                savefilesystem()
             else: print("File not found")
         except IndexError:
             print("Missing file to delete")
     else:
-        print(f"Unkown command: {cmd}")
+        print(f"Unkown command: {"".join(cmd)}")
 # i have to add these cos everyone likes comments

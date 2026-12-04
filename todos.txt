@@ -1,3 +1,4 @@
-1. Update write + read
-2. Better password encryption (why? idk)
-3.
+1. Add some default files to the system
+2. Update write function
+3. Better password encryption (why? idk)
+4.

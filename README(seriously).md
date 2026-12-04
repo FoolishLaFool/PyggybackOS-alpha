@@ -1,7 +1,7 @@
 so
 
 it's a mini virtual environment that lets you see things like your hardware info, a couple useful tools and thats about it. more coming soon!
-now with a filesystem!
+now with a saving filesystem!
 
 basically this is a little passion project for me to test some of my skills on.
 i do not expect this to become very big or "main-stream" or anything like that.
@@ -14,7 +14,7 @@ IMPORTANT!!!!!!!!!!!!!!!!!!!!!
 the microapps are not seperate applications, they are connected to the terminal_alpha.py.
 do not remove them from the directory or the whole thing could break!!!
 SUPER MORE IMPORTANT!!!!!!!!!!!!!!!!!!!!
-requires 11 modules:
+requires 12 modules:
 psutil
 sys
 random
@@ -26,5 +26,6 @@ os
 random
 astropy.units
 astroquery.simbad
+json
 
 anyway ima expand this soon cos its not super detailed
