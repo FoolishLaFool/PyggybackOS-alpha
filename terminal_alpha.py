@@ -1,6 +1,6 @@
 #import the stuff
-#quote of the update: "rust is kinda rusty not gonna lie"
-#todo: m
+#quote of the update: "how dont yall know what a sudoku is?"
+#todo: add to todos.txt
 import select
 import psutil
 import sys
@@ -19,7 +19,7 @@ temp3 = ""
 text = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890!£$%^&*()-_+=[];:'@#~/?.>,<`¬"
 folder = os.path.expanduser("~/Documents/pyggylogs")
 os.makedirs(folder, exist_ok=True)
-vers = "alpha_0.31"
+vers = "alpha_0.32"
 print("Created pre-boot variables")
 try:
     with open (os.path.expanduser("~/Documents/files.json"), "r") as filesyst:
@@ -30,6 +30,18 @@ except FileNotFoundError:
         filesyst.write("{}")
         filesys = {}
         print("Created filesystem")
+
+try:
+    with open (os.path.expanduser("~/Documents/pyggysettings.json"), "r") as sysets:
+        sysettings = json.load(sysets)
+        print("Loaded system settings")
+except FileNotFoundError:
+    with open (os.path.expanduser("~/Documents/pygggysettings.json"), "w+") as sysets:
+        sysettings = {
+            "savefiles" : "True",
+        }
+        json.dump(sysettings, sysets, indent=4)
+        print("Created system settings")
 
 #i will learn what this means later...
 if os.name == "posix":
@@ -65,8 +77,14 @@ with open(os.path.expanduser("~/Documents/pas.dat"), "r") as pasw:
 print("Password found")
 #create password function
 def savefilesystem():
-    with open(os.path.expanduser("~/Documents/files.json"), "w") as filesyst:
-        json.dump(filesys, filesyst, indent=4)
+    if sysettings["savefiles"] == "True":
+        with open(os.path.expanduser("~/Documents/files.json"), "w") as filesyst:
+            json.dump(filesys, filesyst, indent=4)
+    else:
+        print("Not saving file as savefiles = False")
+def savesysettings():
+    with open(os.path.expanduser("~/Documents/pyggysettings.json"), "w") as sysets:
+        json.dump(sysettings, sysets, indent=4)
 def createpassword(password):
     with open(os.path.expanduser("~/Documents/pas.dat"), "w") as pasw:
         for cak in password:
@@ -107,8 +125,9 @@ helplist = [
     "write - write text to a file",
     "read - read text from a file",
     "delf - delete file",
+    "changesetting - change a system setting"
+    "sysettings - see the system settings"
     ""
-
 ]
 print("Created pre-boot help list")
 print("Booted sucesfully!")
@@ -140,7 +159,7 @@ while True:
     with open(os.path.expanduser("~/Documents/usr.dat"),"r") as usa:
         usr = usa.read()
     cmtd =  input(f"{usr}@pyggy:~$ ")
-    cmd = cmtd.split()
+    cmd = cmtd.lower().split()
     if cmd[0] == "ver":
         print(vers)
     #RAM!!
@@ -163,6 +182,7 @@ while True:
       
     elif cmd[0] == "esc":
         savefilesystem()
+        savesysettings()
         sys.exit()
 
     elif cmd[0] == "ls":
@@ -252,7 +272,6 @@ while True:
     elif cmd[0] == "pyggyinfo":
         #add some random poo here soon
         print(f"Running version {vers}")
-        print("Running with default empty filesys")
         print("Version nickname: Cinnamon")
         #genuinely what else to put here idk
     elif cmd[0] == "crate":
@@ -285,6 +304,18 @@ while True:
             else: print("File not found")
         except IndexError:
             print("Missing file to delete")
+    elif cmd[0] == "changesetting":
+        try:
+            sysettings[cmd[1]] = str(cmd[2].capitalize() if cmd[2] == "True" or "False" else print("Not a valid True/False"))
+            if cmd[2] == "True" or "False":
+                print(f"Succesfully set savefiles to {cmd[2].capitalize()}")
+                savesysettings()
+        except IndexError:
+            print("Not enough arguments")
+    elif cmd[0] == "sysettings":
+        for setting in sysettings:
+            print(setting, " = ", sysettings.get(setting))
+        print("\n To change a setting, use changesetting <setting> <True/False>")
     else:
         print(f"Unkown command: {"".join(cmd)}")
 # i have to add these cos everyone likes comments
