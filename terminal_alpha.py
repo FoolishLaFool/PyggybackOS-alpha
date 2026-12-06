@@ -127,6 +127,8 @@ while True:
                 if haha == uapl[selection]:
                     newp = input("Enter new password: ")
                     uapl[selection] = newp
+                    with open (os.path.expanduser("~/Documents/users.json"), "w+") as userandpas:
+                                json.dump(uapl, userandpas, indent=4)
                 else:
                     print("Incorrect password!")
             else:
