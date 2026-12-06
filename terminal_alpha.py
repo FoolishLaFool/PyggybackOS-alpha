@@ -1,5 +1,5 @@
 #import the stuff
-#quote of the update: "how dont yall know what a sudoku is?"
+#quote of the update: "it's like the time i met that one guy in gilla who thought he was an admin but he wasnt"
 #todo: add to todos.txt
 import select
 import psutil
@@ -19,7 +19,7 @@ temp3 = ""
 text = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890!£$%^&*()-_+=[];:'@#~/?.>,<`¬"
 folder = os.path.expanduser("~/Documents/pyggylogs")
 os.makedirs(folder, exist_ok=True)
-vers = "alpha_0.32"
+vers = "alpha_0.33"
 print("Created pre-boot variables")
 try:
     with open (os.path.expanduser("~/Documents/files.json"), "r") as filesyst:
@@ -48,40 +48,6 @@ if os.name == "posix":
     fd = sys.stdin.fileno()
     old_settings = termios.tcgetattr
 
-#get username
-try:
-    with open(os.path.expanduser("~/Documents/usr.dat"), "r") as usrn:
-        usr = usrn.read()
-except FileNotFoundError:
-    with open(os.path.expanduser("~/Documents/usr.dat"),"w+") as usrn:
-        usrn.write(input("Enter username: "))
-        usr = usrn.read()
-print("Got username")
-
-#get password
-try:
-    with open(os.path.expanduser("~/Documents/pas.dat"), "r") as pasw:
-        passw = pasw.read()
-except FileNotFoundError:
-    with open(os.path.expanduser("~/Documents/pas.dat"), "w+") as pasw:
-        temp = input("Enter password: ")
-        for pop in temp:
-            for i in range(3):
-                bib = random.choice(text)
-                temp2 = pop + bib
-            del bib
-            pasw.write(temp2)
-        passw = pasw.read()
-with open(os.path.expanduser("~/Documents/pas.dat"), "r") as pasw:
-    passw = pasw.read()
-print("Password found")
-#create password function
-def savefilesystem():
-    if sysettings["savefiles"] == "True":
-        with open(os.path.expanduser("~/Documents/files.json"), "w") as filesyst:
-            json.dump(filesys, filesyst, indent=4)
-    else:
-        print("Not saving file as savefiles = False")
 def savesysettings():
     with open(os.path.expanduser("~/Documents/pyggysettings.json"), "w") as sysets:
         json.dump(sysettings, sysets, indent=4)
@@ -98,12 +64,6 @@ def writeout(location, write):
     with open(os.path.expanduser(location), "w") as file:
         file.write(write)
 print("Created pre-boot functions")
-
-#decrypting password
-print(f"Entering as {usr}")
-for i in passw[::2]:
-            temp3 = temp3 + i
-print("Password decrypted and saved")
 
 #list of commands for cleaner code
 helplist = [
@@ -133,34 +93,82 @@ print("Created pre-boot help list")
 print("Booted sucesfully!")
 
 #authentification
+try:
+    with open (os.path.expanduser("~/Documents/users.json"), "r") as userandpas:
+            uapl = json.load(userandpas)
+            print("Got user + password")
+except FileNotFoundError:
+    with open (os.path.expanduser("~/Documents/users.json"), "w+") as userandpas:
+        usrnam = input("Enter a username: ")
+        paas = input("Enter a password: ")
+        uapl = {
+            usrnam : paas
+        }
+        json.dump(uapl, userandpas, indent=4)
+
+validated = False
 while True:
-    #print(temp3)
-    temp = input(f"\nEnter password for {usr} or type 'change' to change it: ")
-    if temp.lower() == "change":
-        tr = input("Enter password first: ")
-        if tr == temp3:
-            change = str(input("What do you want to change your password to?: "))
-            createpassword(change)
-            break
-        else:
-            print("Incorrect password")
-            next
+    if validated == True:
+        break
+    print("Select user from the list or type add to create a user:")
+    for user in uapl:
+        print(user)
+    print("")
+    selection = input("User: ")
+    if selection in uapl:
+        while True:
+            selec = input(f"Enter password for {selection} or type change to change it: ")
+            if selec == uapl[selection]:
+                validated = True
+                usr = selection
+                break
+            elif selec == "change":
+                haha = input("Enter old password: ")
+                if haha == uapl[selection]:
+                    newp = input("Enter new password: ")
+                    uapl[selection] = newp
+                else:
+                    print("Incorrect password!")
+            else:
+                print("Incorrect password!")
+    elif selection.lower() == "add":
+        newusr = input("Enter a username: ")
+        newpas = input("Enter a new password: ")
+        uapl[newusr] = newpas
+        with open (os.path.expanduser("~/Documents/users.json"), "w+") as userandpas:
+            json.dump(uapl, userandpas, indent=4)
     else:
-        if temp == temp3:
-             break
-        else:  
-            print("Incorrect password")
+        print("Not a user!")
+if not os.path.exists(os.path.expanduser(f"~/Documents/{usr}")):
+    os.mkdir(os.path.expanduser(f"~/Documents/{usr}"))
+try:
+    with open (os.path.expanduser(f"~/Documents/{usr}/files.json"), "r") as filesyst:
+        filesys = json.load(filesyst)
+        print(f"Loaded filesystem for {usr}")
+except FileNotFoundError:
+    with open (os.path.expanduser(f"~/Documents/{usr}/files.json"), "w+") as filesyst:
+        filesyst.write("{}")
+        filesys = {}
+        print(f"Created filesystem for {usr}")
+
+def savefilesystem():
+    if sysettings["savefiles"] == "True":
+        with open(os.path.expanduser(f"~/Documents/{usr}/files.json"), "w") as filesyst:
+            json.dump(filesys, filesyst, indent=4)
+    else:
+        print("Not saving file as savefiles = False")
 
 print(f"Welcome {usr}!")
 print("Type help for a list of commands")
+
 #main loop
 while True:
     print('')
-    with open(os.path.expanduser("~/Documents/usr.dat"),"r") as usa:
-        usr = usa.read()
     cmtd =  input(f"{usr}@pyggy:~$ ")
     cmd = cmtd.lower().split()
-    if cmd[0] == "ver":
+    if cmd == []:
+        print("")
+    elif cmd[0] == "ver":
         print(vers)
     #RAM!!
     elif cmd[0] == "raminf":
@@ -192,8 +200,6 @@ while True:
               print("Random Number Generator (name is rng)")
               print("Astronomy Calculator")
               print("Random Password Generator (name is rpg)")
-            else:
-                break
         except IndexError:
             for filename in filesys:
                 print(filename)
@@ -266,9 +272,6 @@ while True:
         print("Architecture:", platform.machine())
         print("Hostname:", platform.node())
         print("Running Python version", platform.python_version())
-    elif cmd[0] == "usrnchange":
-        with open(os.path.expanduser("~/Documents/usr.dat"),"w+") as usa:
-            usa.write(input("Enter new username: "))
     elif cmd[0] == "pyggyinfo":
         #add some random poo here soon
         print(f"Running version {vers}")
