@@ -4,7 +4,7 @@
 import select
 import psutil
 import sys
-from microapps import calculator_microapp, randomnumber_microapp, astronomy_calculator, password_generator
+from microapps import calculator_microapp, randomnumber_microapp, astronomy_calculator, password_generator, integerlimits
 import os
 import random
 import json
@@ -19,17 +19,8 @@ temp3 = ""
 text = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890!£$%^&*()-_+=[];:'@#~/?.>,<`¬"
 folder = os.path.expanduser("~/Documents/pyggylogs")
 os.makedirs(folder, exist_ok=True)
-vers = "alpha_0.33"
-print("Created pre-boot variables")
-try:
-    with open (os.path.expanduser("~/Documents/files.json"), "r") as filesyst:
-        filesys = json.load(filesyst)
-        print("Loaded filesystem")
-except FileNotFoundError:
-    with open (os.path.expanduser("~/Documents/files.json"), "w+") as filesyst:
-        filesyst.write("{}")
-        filesys = {}
-        print("Created filesystem")
+vers = "alpha_0.34"
+print("Created pre-boot variables")\
 
 try:
     with open (os.path.expanduser("~/Documents/pyggysettings.json"), "r") as sysets:
@@ -42,8 +33,7 @@ except FileNotFoundError:
         }
         json.dump(sysettings, sysets, indent=4)
         print("Created system settings")
-
-#i will learn what this means later...
+#it works, i dont know how or why but it works. and thats all that matters
 if os.name == "posix":
     fd = sys.stdin.fileno()
     old_settings = termios.tcgetattr
@@ -150,7 +140,9 @@ try:
 except FileNotFoundError:
     with open (os.path.expanduser(f"~/Documents/{usr}/files.json"), "w+") as filesyst:
         filesyst.write("{}")
-        filesys = {}
+        filesys = {
+            "welcome.txt" : "Welcome to pyggybackOS! Written by yours truly, jono$."
+        }
         print(f"Created filesystem for {usr}")
 
 def savefilesystem():
@@ -199,9 +191,9 @@ while True:
         try:
             if cmd[1] == "microapps":
               print("Calculator")
-              print("Random Number Generator (name is rng)")
+              print("Random Number Generator (rng)")
               print("Astronomy Calculator")
-              print("Random Password Generator (name is rpg)")
+              print("Random Password Generator (rpg)")
         except IndexError:
             for filename in filesys:
                 print(filename)
@@ -239,14 +231,14 @@ while True:
                 break
             elif MATR.lower() == "rng":
                 randomnumber_microapp.getrandnum(usr)
-            elif MATR.lower() == "astronomy calculator":
+            elif cmd[1].lower() == "astronomy" and cmd[2].lower() == "calculator":
                 astronomy_calculator.astro_calculator()
             elif MATR.lower() == "rpg":
                 password_generator.password_generator()
             else:
                 print(f"Unkown microapp: {MATR}")
         except IndexError:
-            print("Missing second argument")
+            print("Missing an argument")
 
     elif cmd[0] == "liveram":
         while True:

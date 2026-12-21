@@ -2,7 +2,7 @@
 
 def calculation(usr):
     while True:
-        print("What calculation do you want to do? (+, -, *, /)?")
+        print("What calculation do you want to do? (+, -, *, /, ^)?")
         print("Format it in <first number> <space> <operation> <space> <second number>\n")
         calculateds = input(f"{usr}@pyggy:~$ ")
         calculated = calculateds.split()
@@ -18,6 +18,9 @@ def calculation(usr):
                 break
             elif calculated[1] == "/":
                 print(float(calculated[0])/float(calculated[2]), " is the answer\n")
+                break
+            elif calculated[1] == "^":
+                print(float(calculated[0])**float(calculated[2]), "is the answer\n")
                 break
             else:
                 print("Not a recognised operation")
