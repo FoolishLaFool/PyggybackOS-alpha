@@ -1,10 +1,10 @@
 #import the stuff
-#quote of the update: "it's like the time i met that one guy in gilla who thought he was an admin but he wasnt"
+#quote of the update: "requests is so hard to work with"
 #todo: add to todos.txt
 import select
 import psutil
 import sys
-from microapps import calculator_microapp, randomnumber_microapp, astronomy_calculator, password_generator, integerlimits
+from microapps import calculator_microapp, randomnumber_microapp, astronomy_calculator, password_generator
 import os
 import random
 import json
@@ -19,8 +19,21 @@ temp3 = ""
 text = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890!£$%^&*()-_+=[];:'@#~/?.>,<`¬"
 folder = os.path.expanduser("~/Documents/pyggylogs")
 os.makedirs(folder, exist_ok=True)
-vers = "alpha_0.34"
-print("Created pre-boot variables")\
+vers = "alpha_0.35"
+blue = "\033[38;2;55;118;171m"
+yellow = "\033[38;2;255;212;59m"
+white = "\033[0m"
+print("Created pre-boot variables")
+logo = f"""
+    {blue}#########
+  ###{yellow}ooooooo{blue}###
+###{yellow}ooooooooooo{blue}### 
+##{yellow}ooooooooooooo{blue}##
+##{yellow}ooooooooooooo{blue}##
+###{yellow}ooooooooooo{blue}### 
+  ###{yellow}ooooooo{blue}###
+    #########{white}
+"""
 
 try:
     with open (os.path.expanduser("~/Documents/pyggysettings.json"), "r") as sysets:
@@ -57,7 +70,6 @@ print("Created pre-boot functions")
 
 #list of commands for cleaner code
 helplist = [
-    "ver - prints version",
     "raminf - prints some ram information",
     "esc - exit the system",
     "cpuinf - prints some cpu information",
@@ -69,7 +81,7 @@ helplist = [
     "diskinf - prints some disk info",
     "osinf - prints some basic info about your computer's operating system",
     "usrchange - change your username",
-    "pyggyinf - prints some basic info about your pyggy version",
+    "slowfetch - prints some basic info about your pyggy version",
     "ls - list all files",
     "crate - create a file",
     "write - write text to a file",
@@ -79,7 +91,6 @@ helplist = [
     "sysettings - see the system settings"
     ""
 ]
-print("Created pre-boot help list")
 print("Booted sucesfully!")
 
 #authentification
@@ -140,9 +151,7 @@ try:
 except FileNotFoundError:
     with open (os.path.expanduser(f"~/Documents/{usr}/files.json"), "w+") as filesyst:
         filesyst.write("{}")
-        filesys = {
-            "welcome.txt" : "Welcome to pyggybackOS! Written by yours truly, jono$."
-        }
+        filesys = {}
         print(f"Created filesystem for {usr}")
 
 def savefilesystem():
@@ -154,7 +163,6 @@ def savefilesystem():
 
 print(f"Welcome {usr}!")
 print("Type help for a list of commands")
-
 #main loop
 while True:
     print('')
@@ -162,8 +170,6 @@ while True:
     cmd = cmtd.lower().split()
     if cmd == []:
         print("")
-    elif cmd[0] == "ver":
-        print(vers)
     #RAM!!
     elif cmd[0] == "raminf":
         mem = psutil.virtual_memory()
@@ -266,8 +272,9 @@ while True:
         print("Architecture:", platform.machine())
         print("Hostname:", platform.node())
         print("Running Python version", platform.python_version())
-    elif cmd[0] == "pyggyinfo":
+    elif cmd[0] == "slowfetch":
         #add some random poo here soon
+        print(logo)
         print(f"Running version {vers}")
         print("Version nickname: Cinnamon")
         #genuinely what else to put here idk
@@ -289,7 +296,10 @@ while True:
             print("Missing file location to write to or contents")
     elif cmd[0] == "read":
         try:
-            print(filesys[cmd[1]])
+            if filesys[cmd[1]] != "":
+                print(filesys[cmd[1]])
+            else:
+                print("File is empty")
         except IndexError:
             print("Missing read location")
     elif cmd[0] == "delf":
